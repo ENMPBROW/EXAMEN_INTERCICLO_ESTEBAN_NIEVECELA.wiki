@@ -1,5 +1,5 @@
 
-Hostname personalizado:  
+# Hostname personalizado:  
 - srv-nievecela 
 - de modo que el prompt (usuario@hostname) 
 
