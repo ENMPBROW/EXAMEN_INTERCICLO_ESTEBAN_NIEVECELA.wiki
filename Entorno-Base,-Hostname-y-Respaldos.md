@@ -1,4 +1,6 @@
 
-Hostname personalizado:  srv-<apellido> o ns1-<apellido>), de modo que el prompt (usuario@hostname) 
+Hostname personalizado:  
+- srv-nievecela 
+- de modo que el prompt (usuario@hostname) 
 
 Direccionamiento y salida a Internet:
