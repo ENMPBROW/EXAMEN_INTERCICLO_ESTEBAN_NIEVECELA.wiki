@@ -1,1 +1,2 @@
-EXAMEN_INTERCICLO_ESTEBAN_NIEVECELA este es el examen de jandjwebewbjxwfwenx
+EXAMEN PRÁCTICO DE INTERCICLO
+Infraestructura de Servicios de Red en Linux (DNS, HTTPD y Acceso Remoto Seguro)
