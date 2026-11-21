@@ -134,7 +134,3 @@ sudo systemctl enable --now named
 
 
 
-<img width="779" height="688" alt="Captura de pantalla 2026-11-20 222226" src="https://github.com/user-attachments/assets/46358828-1c12-4bd4-b857-771a7b935814" />
-
-
-
