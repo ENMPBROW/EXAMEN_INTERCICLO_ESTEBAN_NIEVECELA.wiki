@@ -16,3 +16,6 @@
 
 
 # Copias de seguridad previas:
+
+<img width="990" height="209" alt="image" src="https://github.com/user-attachments/assets/714b21da-8232-49be-a5f3-0bacfddfcc03" />
+
