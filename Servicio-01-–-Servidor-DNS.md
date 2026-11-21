@@ -126,3 +126,6 @@ sudo chown root:named /var/named/nievecela.lab.zone
 sudo named-checkconf
 sudo named-checkzone nievecela.lab /var/named/nievecela.lab.zone
 sudo systemctl enable --now named
+
+
+<img width="779" height="688" alt="image" src="https://github.com/user-attachments/assets/09b5d416-bbb8-4837-a427-f4fef33b29bb" />
