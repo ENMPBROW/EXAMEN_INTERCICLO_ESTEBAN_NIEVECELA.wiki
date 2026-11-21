@@ -60,3 +60,69 @@ sudo firewall-cmd --add-service=dns --permanent
 sudo firewall-cmd --add-service=http --permanent
 sudo firewall-cmd --reload
 sudo systemctl enable --now named httpd
+
+
+
+
+
+
+# Configuración de Servidor DNS (BIND9) - Zona Directa `nievecela.lab`
+
+## 1. Instalación del servicio y respaldo previo
+
+```bash
+sudo mkdir -p /root/backups_interciclo
+sudo dnf install -y bind bind-utils
+sudo cp -p /etc/named.conf /root/backups_interciclo/named.conf.bak_$(date +%F_%H%M)
+```
+
+## 2. Configuración de `/etc/named.conf`
+
+### Bloques configurados dentro de `options`
+```text
+listen-on port 53 { 127.0.0.1; 192.168.18.200; };
+allow-query     { localhost; 192.168.18.0/24; };
+```
+
+### Declaración de zona directa al final de `/etc/named.conf`
+```text
+zone "nievecela.lab" IN {
+    type master;
+    file "nievecela.lab.zone";
+    allow-update { none; };
+};
+```
+
+## 3. Creación y configuración de la zona directa
+
+### Creación del archivo `/var/named/nievecela.lab.zone`
+```bash
+sudo cp -p /var/named/named.localhost /var/named/nievecela.lab.zone
+```
+
+### Contenido de `/var/named/nievecela.lab.zone`
+```dns
+\$TTL 86400
+@   IN  SOA ns1.nievecela.lab. admin.nievecela.lab. (
+            2026112001  ; Serial
+            3600        ; Refresh
+            1800        ; Retry
+            604800      ; Expire
+            86400 )     ; Minimum TTL
+
+@       IN  NS  ns1.nievecela.lab.
+
+ns1     IN  A   192.168.18.200
+srv     IN  A   192.168.18.200
+web     IN  A   192.168.18.200
+ssh     IN  A   192.168.18.200
+admin   IN  A   192.168.18.200
+```
+
+## 4. Permisos, validación de sintaxis y arranque del servicio
+
+```bash
+sudo chown root:named /var/named/nievecela.lab.zone
+sudo named-checkconf
+sudo named-checkzone nievecela.lab /var/named/nievecela.lab.zone
+sudo systemctl enable --now named
